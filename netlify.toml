@@ -3,6 +3,8 @@
   publish = "fn-public"
   functions = "netlify/functions"
   command = "npm install --no-audit --no-fund"
+  # Solo reconstruir si cambian las funciones (ahorra créditos del plan gratuito)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify/ fn-public/ package.json package-lock.json ../netlify.toml"
 
 [[headers]]
   for = "/*"

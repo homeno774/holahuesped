@@ -262,7 +262,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
   <p><b>HolaHuésped</b> · Guías de bienvenida para alojamientos turísticos.</p>
   <p>Proyecto personal gratuito y sin ánimo de lucro: sin publicidad, sin ventas y sin cobros. · <a href="legal.html">Aviso legal, privacidad y cookies</a>__CONTACT_FOOTER__</p>
   <p>Esta web no usa cookies ni recoge datos personales. Tu guía se guarda solo en tu navegador.</p>
-  <p>Recursos gratis: <a href="generador-qr-wifi.html">Generador de QR del WiFi</a> · <a href="normas-de-la-casa-piso-turistico-en-ingles.html">Normas de la casa en 5 idiomas</a> · <a href="aviso-registro-viajeros-huespedes-idiomas.html">Aviso de registro de viajeros</a> · <a href="reciclaje-contenedores-colores-turistas.html">Reciclaje para turistas</a> · <a href="mensajes-airbnb-huespedes-plantillas-idiomas.html">Mensajes para huéspedes</a></p>
+  <p>Recursos gratis: <a href="generador-qr-wifi.html">Generador de QR del WiFi</a> · <a href="normas-de-la-casa-piso-turistico-en-ingles.html">Normas de la casa en 5 idiomas</a> · <a href="aviso-registro-viajeros-huespedes-idiomas.html">Aviso de registro de viajeros</a> · <a href="reciclaje-contenedores-colores-turistas.html">Reciclaje para turistas</a> · <a href="instrucciones-salida-check-out-huespedes-idiomas.html">Instrucciones de salida</a> · <a href="plantilla-guia-bienvenida-apartamento-turistico.html">Qué incluir en tu guía de bienvenida</a> · <a href="mensajes-airbnb-huespedes-plantillas-idiomas.html">Mensajes para huéspedes</a></p>
 </div></footer>
 </div>
 
@@ -290,6 +290,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
 </div></div>
 
 
+<script>/*HHTRACK*/</script>
 <script>
 /*QRLIB*/
 </script>
@@ -359,7 +360,7 @@ function guideHTML(d,l,pro){
   h.push('</div>');
   if(d.reg)h.push('<h2>🪪 '+t.reg+'</h2><p class="legal">'+t.regTxt+'</p>');
   h.push('<p style="margin-top:18px;font-weight:800;color:var(--terra)">'+t.enjoy+'</p>');
-  if(!pro)h.push('<div class="wm">'+t.made+'</div>');
+  if(!pro)h.push('<div class="wm"><a href="__BASE__/?ref=guia" style="color:inherit">'+t.made+'</a></div>');
   h.push('</div>');return h.join("");
 }
 /* compression for share link */
@@ -414,7 +415,7 @@ function bindForm(){
 }
 function init(){
   load();bindForm();modal();ev("visita");if("IntersectionObserver" in window){new IntersectionObserver(function(es){$("#fab").classList.toggle("on",es[0].isIntersecting)}).observe($("#app"))}renderLangs();render();trInit();
-  $("#print").onclick=function(){ev("imprimir");$("#printArea").innerHTML=activeLangs().map(function(l){return guideHTML(S,l,isPro())}).join("");window.print()};
+  $("#print").onclick=function(){ev("imprimir");window.HHT&&HHT.conv("gsrc");$("#printArea").innerHTML=activeLangs().map(function(l){return guideHTML(S,l,isPro())}).join("");window.print()};
   $("#reset").onclick=function(){var b=$("#reset");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="¿Seguro? Pulsa otra vez para borrar";setTimeout(function(){delete b.dataset.armed;b.textContent="Empezar de cero"},4000);return}delete b.dataset.armed;b.textContent="Empezar de cero";{S=Object.assign({},DEF,{tr:{},langs:DEF.langs.slice()});save();if(trDraw)trDraw();bindForm();renderLangs();render();$("#shareOut").innerHTML=""}};
   $("#mklink").onclick=function(){
     $("#shareOut").innerHTML='<div class="card share"><div style="flex:1;min-width:220px"><b>Enlace para huéspedes</b><p class="note">La guía viaja dentro del propio enlace: no se guarda en ningún servidor, pero cualquiera que reciba el enlace puede leerla. Por eso, por defecto, la contraseña WiFi y las instrucciones de acceso no se incluyen.</p><label class="cb"><input type="checkbox" id="shPass" checked> Ocultar la contraseña WiFi</label><label class="cb"><input type="checkbox" id="shAcc" checked> Ocultar cómo entrar (llaves, códigos)</label><label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:8px 0">Caduca el (opcional)<input type="date" id="shExp" style="display:block;margin-top:4px;padding:8px;border:1px solid #d8cfc4;border-radius:8px;font:inherit"></label><button class="btn small" id="shGo" type="button">Crear enlace</button></div></div>';
@@ -423,13 +424,13 @@ function init(){
     if($("#shPass").checked){delete d.wifipass;d.hidePass=1}
     if($("#shAcc").checked){delete d.access;if(d.tr)Object.keys(d.tr).forEach(function(l){if(d.tr[l])delete d.tr[l].access});if(S.access)d.hideAccess=1}
     if($("#shExp").value)d.exp=$("#shExp").value;
-    ev("enlace");pack({d:d,p:isPro()?1:0}).then(function(z){var url=location.href.split("#")[0]+"#g="+z;
+    ev("enlace");window.HHT&&HHT.conv("gsrc");pack({d:d,p:isPro()?1:0}).then(function(z){var url=location.href.split("#")[0]+"#g="+z;
       var q=url.length<=1800?qrImg(url,"L"):"";
       $("#shareOut").innerHTML='<div class="card share">'+(q?'<img alt="QR de la guía" src="'+q+'">':'')+'<div style="flex:1;min-width:220px"><b>Enlace listo</b><p class="note">Pégalo en tu mensaje de llegada de Airbnb/Booking o WhatsApp. '+(q?'El QR abre la guía en el móvil del huésped.':'La guía es larga para un QR: comparte el enlace.')+'</p><input type="text" readonly value="'+esc(url)+'" style="width:100%;padding:8px;border:1px solid #d8cfc4;border-radius:8px" onclick="this.select()"><p><button class="btn small" id="cp" type="button">Copiar enlace</button> <a class="btn ghost small" href="'+esc(url)+'" target="_blank" rel="noopener">Abrir</a></p></div></div>';
       $("#cp").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast("Enlace copiado")},function(){toast("Selecciona y copia el enlace")})}})}
 }
 var API="https://holahuesped.netlify.app/api/e",live=location.protocol==="https:"&&/github\.io$|netlify\.app$|holahuesped/.test(location.hostname);
-function track(t){if(!live||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{var b=JSON.stringify({t:t});if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:"text/plain"}))))fetch(API,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(e){}}
+function track(t){if(!live||!(window.HHT&&HHT.ok())||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{var b=JSON.stringify({t:t});if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:"text/plain"}))))fetch(API,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(e){}}
 var sent={};function ev(t){if(sent[t])return;sent[t]=1;track(t)}
 function modal(){var m=$("#modal");if(!m)return;
   $("#buy").onclick=function(){m.hidden=false;ev("pro_clic")};
@@ -437,7 +438,7 @@ function modal(){var m=$("#modal");if(!m)return;
   document.addEventListener("keydown",function(e){if(e.key==="Escape")m.hidden=true});
   $("#iform").onsubmit=function(e){e.preventDefault();var f=e.target,pr=f.querySelector("[name=precio]:checked");
     if(!pr){$("#ierr").textContent="Elige una opción.";return}
-    if(!sent.voto){sent.voto=1;track("pago_"+pr.value);track("aloj_"+f.querySelector("[name=aloj]").value)}
+    if(!sent.voto){sent.voto=1;track("pago_"+pr.value);if(pr.value!=="0"&&window.HHT)HHT.conv("psrc");track("aloj_"+f.querySelector("[name=aloj]").value)}
     f.hidden=true;$("#ithanks").hidden=false}}
 var trDraw=null;
 function trInit(){
