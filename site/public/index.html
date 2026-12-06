@@ -290,6 +290,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
 </div></div>
 
 
+<script>/* HolaHuésped: atribución anónima por canal. Solo cuenta "sesión desde canal X"; sin cookies ni identificadores. */
+(function(){var API="https://holahuesped.netlify.app/api/e",ss=window.sessionStorage,ls=window.localStorage;
+function ok(){try{if(/[?&]notrack=1/.test(location.search))ls.setItem("hh_nt","1");if(ls.getItem("hh_nt"))return false}catch(e){}return location.protocol==="https:"&&!/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)}
+function send(t){if(!ok())return;try{var b=JSON.stringify({t:t});if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:"text/plain"}))))fetch(API,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(e){}}
+function classify(){var q=(location.search.match(/[?&](?:ref|utm_source)=([a-zA-Z0-9-]{2,20})/)||[])[1];if(q)return q.toLowerCase();
+var h="";try{h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):""}catch(e){}
+if(!h)return"directo";if(h===location.hostname)return"interno";
+var R=[[/google\./,"google"],[/bing\.com$/,"bing"],[/duckduckgo/,"duckduckgo"],[/yahoo\./,"yahoo"],[/ecosia/,"ecosia"],[/(^|\.)(facebook|fb)\.(com|me)$|^l\.facebook/,"facebook"],[/instagram/,"instagram"],[/reddit/,"reddit"],[/airbnb\./,"airbnb"],[/linkedin|lnkd\.in/,"linkedin"],[/^t\.co$|twitter|^x\.com$/,"x"],[/whatsapp/,"whatsapp"],[/t\.me$|telegram/,"telegram"],[/github/,"github"],[/chatgpt|openai|perplexity|claude\.ai|gemini|copilot/,"ia"],[/rankia/,"rankia"],[/forocoches/,"forocoches"]];
+for(var i=0;i<R.length;i++)if(R[i][0].test(h))return R[i][1];return"otro"}
+var s="directo",nuevo=false;try{s=ss.getItem("hh_src");if(!s){s=classify();ss.setItem("hh_src",s);nuevo=true}}catch(e){s=classify();nuevo=true}
+var hecho={};
+window.HHT={src:s,conv:function(p){if(hecho[p])return;try{if(ss.getItem("hh_"+p))return;ss.setItem("hh_"+p,"1")}catch(e){}hecho[p]=1;send(p+"_"+s)},send:send,ok:ok};
+if(nuevo&&s!=="interno"&&!/#g=/.test(location.hash))send("src_"+s);
+})();
+</script>
 <script>
 //---------------------------------------------------------------------
 //
@@ -2683,7 +2698,7 @@ function guideHTML(d,l,pro){
   h.push('</div>');
   if(d.reg)h.push('<h2>🪪 '+t.reg+'</h2><p class="legal">'+t.regTxt+'</p>');
   h.push('<p style="margin-top:18px;font-weight:800;color:var(--terra)">'+t.enjoy+'</p>');
-  if(!pro)h.push('<div class="wm">'+t.made+'</div>');
+  if(!pro)h.push('<div class="wm"><a href="https://homeno774.github.io/holahuesped/?ref=guia" style="color:inherit">'+t.made+'</a></div>');
   h.push('</div>');return h.join("");
 }
 /* compression for share link */
@@ -2738,7 +2753,7 @@ function bindForm(){
 }
 function init(){
   load();bindForm();modal();ev("visita");if("IntersectionObserver" in window){new IntersectionObserver(function(es){$("#fab").classList.toggle("on",es[0].isIntersecting)}).observe($("#app"))}renderLangs();render();trInit();
-  $("#print").onclick=function(){ev("imprimir");$("#printArea").innerHTML=activeLangs().map(function(l){return guideHTML(S,l,isPro())}).join("");window.print()};
+  $("#print").onclick=function(){ev("imprimir");window.HHT&&HHT.conv("gsrc");$("#printArea").innerHTML=activeLangs().map(function(l){return guideHTML(S,l,isPro())}).join("");window.print()};
   $("#reset").onclick=function(){var b=$("#reset");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="¿Seguro? Pulsa otra vez para borrar";setTimeout(function(){delete b.dataset.armed;b.textContent="Empezar de cero"},4000);return}delete b.dataset.armed;b.textContent="Empezar de cero";{S=Object.assign({},DEF,{tr:{},langs:DEF.langs.slice()});save();if(trDraw)trDraw();bindForm();renderLangs();render();$("#shareOut").innerHTML=""}};
   $("#mklink").onclick=function(){
     $("#shareOut").innerHTML='<div class="card share"><div style="flex:1;min-width:220px"><b>Enlace para huéspedes</b><p class="note">La guía viaja dentro del propio enlace: no se guarda en ningún servidor, pero cualquiera que reciba el enlace puede leerla. Por eso, por defecto, la contraseña WiFi y las instrucciones de acceso no se incluyen.</p><label class="cb"><input type="checkbox" id="shPass" checked> Ocultar la contraseña WiFi</label><label class="cb"><input type="checkbox" id="shAcc" checked> Ocultar cómo entrar (llaves, códigos)</label><label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:8px 0">Caduca el (opcional)<input type="date" id="shExp" style="display:block;margin-top:4px;padding:8px;border:1px solid #d8cfc4;border-radius:8px;font:inherit"></label><button class="btn small" id="shGo" type="button">Crear enlace</button></div></div>';
@@ -2747,13 +2762,13 @@ function init(){
     if($("#shPass").checked){delete d.wifipass;d.hidePass=1}
     if($("#shAcc").checked){delete d.access;if(d.tr)Object.keys(d.tr).forEach(function(l){if(d.tr[l])delete d.tr[l].access});if(S.access)d.hideAccess=1}
     if($("#shExp").value)d.exp=$("#shExp").value;
-    ev("enlace");pack({d:d,p:isPro()?1:0}).then(function(z){var url=location.href.split("#")[0]+"#g="+z;
+    ev("enlace");window.HHT&&HHT.conv("gsrc");pack({d:d,p:isPro()?1:0}).then(function(z){var url=location.href.split("#")[0]+"#g="+z;
       var q=url.length<=1800?qrImg(url,"L"):"";
       $("#shareOut").innerHTML='<div class="card share">'+(q?'<img alt="QR de la guía" src="'+q+'">':'')+'<div style="flex:1;min-width:220px"><b>Enlace listo</b><p class="note">Pégalo en tu mensaje de llegada de Airbnb/Booking o WhatsApp. '+(q?'El QR abre la guía en el móvil del huésped.':'La guía es larga para un QR: comparte el enlace.')+'</p><input type="text" readonly value="'+esc(url)+'" style="width:100%;padding:8px;border:1px solid #d8cfc4;border-radius:8px" onclick="this.select()"><p><button class="btn small" id="cp" type="button">Copiar enlace</button> <a class="btn ghost small" href="'+esc(url)+'" target="_blank" rel="noopener">Abrir</a></p></div></div>';
       $("#cp").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast("Enlace copiado")},function(){toast("Selecciona y copia el enlace")})}})}
 }
 var API="https://holahuesped.netlify.app/api/e",live=location.protocol==="https:"&&/github\.io$|netlify\.app$|holahuesped/.test(location.hostname);
-function track(t){if(!live||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{var b=JSON.stringify({t:t});if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:"text/plain"}))))fetch(API,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(e){}}
+function track(t){if(!live||!(window.HHT&&HHT.ok())||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{var b=JSON.stringify({t:t});if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:"text/plain"}))))fetch(API,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(e){}}
 var sent={};function ev(t){if(sent[t])return;sent[t]=1;track(t)}
 function modal(){var m=$("#modal");if(!m)return;
   $("#buy").onclick=function(){m.hidden=false;ev("pro_clic")};
@@ -2761,7 +2776,7 @@ function modal(){var m=$("#modal");if(!m)return;
   document.addEventListener("keydown",function(e){if(e.key==="Escape")m.hidden=true});
   $("#iform").onsubmit=function(e){e.preventDefault();var f=e.target,pr=f.querySelector("[name=precio]:checked");
     if(!pr){$("#ierr").textContent="Elige una opción.";return}
-    if(!sent.voto){sent.voto=1;track("pago_"+pr.value);track("aloj_"+f.querySelector("[name=aloj]").value)}
+    if(!sent.voto){sent.voto=1;track("pago_"+pr.value);if(pr.value!=="0"&&window.HHT)HHT.conv("psrc");track("aloj_"+f.querySelector("[name=aloj]").value)}
     f.hidden=true;$("#ithanks").hidden=false}}
 var trDraw=null;
 function trInit(){

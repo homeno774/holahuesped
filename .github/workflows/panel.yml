@@ -1,0 +1,26 @@
+name: Panel de captación (cada 6 h)
+on:
+  schedule: [{ cron: "23 */6 * * *" }]
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+concurrency: { group: panel, cancel-in-progress: false }
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer contadores y generar panel
+        run: |
+          curl -sf https://holahuesped.netlify.app/api/stats -o stats.json
+          python3 tools/panel.py stats.json > panel.md
+          cat panel.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Actualizar issue fijo del panel
+        env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+        run: |
+          N=$(gh api "repos/$R/issues?state=open&labels=panel&per_page=1" --jq '.[0].number // empty')
+          if [ -z "$N" ]; then
+            gh api "repos/$R/labels" -f name=panel -f color=245c63 >/dev/null 2>&1 || true
+            gh api "repos/$R/issues" -f title="📊 Panel de captación" -F body=@panel.md -f 'labels[]=panel' --jq .html_url
+          else
+            gh api -X PATCH "repos/$R/issues/$N" -F body=@panel.md --jq .html_url
+          fi

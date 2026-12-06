@@ -52,6 +52,7 @@ input,select{display:block;width:100%;margin-top:4px;padding:11px;border:1px sol
 <a class="cta" href="./#app">¿Quieres la guía completa del piso en 5 idiomas, con este QR incluido? Créala gratis →</a>
 <p class="note">HolaHuésped · herramienta gratuita, sin cookies ni datos personales · <a href="legal.html">Información legal y privacidad</a></p>
 </main>
+<script>/*HHTRACK*/</script>
 <script>
 /*QRLIB*/
 </script>
@@ -66,11 +67,11 @@ function draw(){var s=$("ssid").value,p=$("pass").value,sec=$("sec").value;
   var q=qrcode(0,"M");q.addData(txt,"Byte");q.make();var url=q.createDataURL(8,2);$("qr").src=url;$("dl").href=url;
   $("info").innerHTML='<div><b>'+esc(s||"—")+'</b></div>'+(sec!=="nopass"&&p&&$("showp").checked?'<div>🔑 <code>'+esc(p)+'</code></div>':'');
   if(!used&&s){used=true;beacon()}}
-function beacon(){if(location.protocol!=="https:"||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{navigator.sendBeacon("https://holahuesped.netlify.app/api/e",new Blob([JSON.stringify({t:"seo_qr-wifi-usado"})],{type:"text/plain"}))}catch(e){}}
+function beacon(){if(!(window.HHT&&HHT.ok())||location.protocol!=="https:"||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{navigator.sendBeacon("https://holahuesped.netlify.app/api/e",new Blob([JSON.stringify({t:"seo_qr-wifi-usado"})],{type:"text/plain"}))}catch(e){}}
 ["ssid","pass","sec","hid","showp"].forEach(function(i){$(i).addEventListener("input",draw);$(i).addEventListener("change",draw)});
 $("print").onclick=function(){window.print()};
 draw();
-if(location.protocol==="https:"&&!/bot|crawl|spider|headless/i.test(navigator.userAgent)){try{navigator.sendBeacon("https://holahuesped.netlify.app/api/e",new Blob([JSON.stringify({t:"seo_generador-qr-wifi"})],{type:"text/plain"}))}catch(e){}}
+if(window.HHT&&HHT.ok()&&location.protocol==="https:"&&!/bot|crawl|spider|headless/i.test(navigator.userAgent)){try{navigator.sendBeacon("https://holahuesped.netlify.app/api/e",new Blob([JSON.stringify({t:"seo_generador-qr-wifi"})],{type:"text/plain"}))}catch(e){}}
 })();
 </script>
 </body>

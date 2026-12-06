@@ -6,3 +6,4 @@ lib/*.tgz
 lib/package/test/
 lib/package/experiment/
 pack/*.pdf
+__pycache__/

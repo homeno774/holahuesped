@@ -1,15 +1,16 @@
 import json,html,pathlib,sys,importlib.util
-B=pathlib.Path('/home/user/holahuesped');T=json.load(open(B/'tools/T.json'))
+B=pathlib.Path(__file__).resolve().parent.parent;T=json.load(open(B/'tools/T.json'))
 BASE=sys.argv[1] if len(sys.argv)>1 else 'https://holahuesped.netlify.app'
 OUT=B/'site/public';OUT.mkdir(parents=True,exist_ok=True)
 LN={"es":"Español","en":"Inglés","fr":"Francés","de":"Alemán","it":"Italiano"}
 spec=importlib.util.spec_from_file_location('pk',B/'tools/pack_data.py');pk=importlib.util.module_from_spec(spec);spec.loader.exec_module(pk)
 e=html.escape
+TRK=(B/'tools/track.js').read_text()
 CSS="body{margin:0;font:17px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1f2a2e;background:#fbf7f2}main{max-width:780px;margin:0 auto;padding:28px 20px 60px}h1{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.5px}h2{color:#245c63;margin-top:34px}a{color:#245c63}.cta{display:block;background:#c8553d;color:#fff;text-decoration:none;padding:18px 22px;border-radius:14px;font-weight:700;margin:28px 0}.cta small{display:block;font-weight:500;opacity:.9}.box{background:#fff;border:1px solid #e7ded3;border-radius:12px;padding:12px 16px;margin:10px 0}.box b{color:#245c63}table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #e7ded3;padding:8px;vertical-align:top;text-align:left}th{background:#f3ece3}.top{font-weight:800;text-decoration:none;color:#1f2a2e}.muted{color:#5d6b70;font-size:14px}footer{color:#5d6b70;font-size:14px;margin-top:40px;border-top:1px solid #e7ded3;padding-top:14px}"
 def page(slug,title,desc,body):
     h=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{BASE}/{slug}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><style>{CSS}</style></head><body><main><a class="top" href="./">🏠 HolaHuésped</a><h1>{e(title)}</h1>{body}
 <p>¿Necesitas el cartel del WiFi? Usa el <a href="generador-qr-wifi.html">generador de QR del WiFi gratis</a>.</p><a class="cta" href="./#app">Crea gratis la guía completa de tu piso con estos textos ya traducidos<small>WiFi con QR, normas, reciclaje, salida y emergencias. Sin registro.</small></a>
-<footer>HolaHuésped · herramienta gratuita para anfitriones · <a href="legal.html">Información legal y privacidad</a> · Sin cookies ni datos personales.</footer></main><script>if(location.protocol==='https:'&&!/bot|crawl|spider|headless/i.test(navigator.userAgent)){{try{{navigator.sendBeacon('https://holahuesped.netlify.app/api/e',new Blob([JSON.stringify({{t:'seo_{slug[:-5]}'}})],{{type:'text/plain'}}))}}catch(e){{}}}}</script></body></html>'''
+<footer>HolaHuésped · herramienta gratuita para anfitriones · <a href="legal.html">Información legal y privacidad</a> · Sin cookies ni datos personales.</footer></main><script>{TRK}</script><script>if(window.HHT&&HHT.ok()&&location.protocol==='https:'&&!/bot|crawl|spider|headless/i.test(navigator.userAgent)){{try{{navigator.sendBeacon('https://holahuesped.netlify.app/api/e',new Blob([JSON.stringify({{t:'seo_{slug[:-5]}'}})],{{type:'text/plain'}}))}}catch(e){{}}}}</script></body></html>'''
     (OUT/slug).write_text(h);return slug
 def blocks(keys,intro=""):
     out=[]
