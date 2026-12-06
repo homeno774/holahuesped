@@ -1,0 +1,9 @@
+# HolaHuésped
+> Herramienta web gratuita (sin registro ni cookies) para que anfitriones de pisos turísticos en España creen una guía de bienvenida en 5 idiomas (es, en, fr, de, it) con QR del WiFi, normas de la casa traducidas, reciclaje, salida, 112 y aviso de registro de viajeros (RD 933/2021). Imprimible en PDF o compartible por enlace.
+
+- [Crear guía](https://homeno774.github.io/holahuesped/)
+- [Generador de QR del WiFi](https://homeno774.github.io/holahuesped/generador-qr-wifi.html)
+- [Normas de la casa en 5 idiomas](https://homeno774.github.io/holahuesped/normas-de-la-casa-piso-turistico-en-ingles.html)
+- [Aviso de registro de viajeros en 5 idiomas](https://homeno774.github.io/holahuesped/aviso-registro-viajeros-huespedes-idiomas.html)
+- [Contenedores de reciclaje para turistas](https://homeno774.github.io/holahuesped/reciclaje-contenedores-colores-turistas.html)
+- [Mensajes para huéspedes en 5 idiomas](https://homeno774.github.io/holahuesped/mensajes-airbnb-huespedes-plantillas-idiomas.html)
