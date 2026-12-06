@@ -1,0 +1,33 @@
+name: Métricas semanales y aviso de demanda
+on:
+  schedule: [{ cron: "17 7 * * 1" }]   # lunes ~08:17 (Madrid, invierno)
+  workflow_dispatch:
+permissions: { contents: write, issues: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer agregados
+        run: |
+          curl -sf https://holahuesped.netlify.app/api/stats -o stats.json
+          python3 - <<'PY'
+          import json,datetime,os
+          s=json.load(open('stats.json'));t=s.get('total',{});o=s.get('objetivo',{})
+          os.makedirs('metrics',exist_ok=True)
+          h='metrics/historial.jsonl';open(h,'a').write(json.dumps({'fecha':datetime.date.today().isoformat(),'total':t,'objetivo':o})+'\n')
+          body=["Resumen acumulado de HolaHuésped (solo contadores anónimos):",""]
+          for k in sorted(t): body.append(f"- {k}: {t[k]}")
+          body+=["",f"Objetivo: {o.get('dispuestos19',0)}/{o.get('metaDispuestos19')} anfitriones que pagarían ≥19 € y {o.get('guias',0)}/{o.get('metaGuias')} guías creadas.","",("✅ OBJETIVO CUMPLIDO: hay demanda para valorar la activación comercial." if o.get('cumplido') else "Objetivo aún no cumplido.")]
+          open('body.md','w').write('\n'.join(body))
+          open(os.environ['GITHUB_ENV'],'a').write(f"CUMPLIDO={'1' if o.get('cumplido') else '0'}\n")
+          PY
+      - name: Guardar historial
+        run: |
+          git config user.name "holahuesped-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics/historial.jsonl && git commit -m "métricas $(date +%F)" && git push || true
+      - name: Notificar (issue → email/app de GitHub)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TITLE="Métricas semana $(date +%F)"; [ "$CUMPLIDO" = "1" ] && TITLE="✅ Demanda validada · $(date +%F)"
+          gh issue create --title "$TITLE" --body-file body.md

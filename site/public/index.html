@@ -2717,8 +2717,8 @@ function init(){
       $("#shareOut").innerHTML='<div class="card share">'+(q?'<img alt="QR de la guía" src="'+q+'">':'')+'<div style="flex:1;min-width:220px"><b>Enlace listo</b><p class="note">Pégalo en tu mensaje de llegada de Airbnb/Booking o WhatsApp. '+(q?'El QR abre la guía en el móvil del huésped.':'La guía es larga para un QR: comparte el enlace.')+'</p><input type="text" readonly value="'+esc(url)+'" style="width:100%;padding:8px;border:1px solid #d8cfc4;border-radius:8px" onclick="this.select()"><p><button class="btn small" id="cp" type="button">Copiar enlace</button> <a class="btn ghost small" href="'+esc(url)+'" target="_blank" rel="noopener">Abrir</a></p></div></div>';
       $("#cp").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast("Enlace copiado")},function(){toast("Selecciona y copia el enlace")})}})};
 }
-var live=location.protocol==="https:"&&/netlify\.app$|holahuesped/.test(location.hostname);
-function track(t){if(!live||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{var b=JSON.stringify({t:t});if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/e",new Blob([b],{type:"text/plain"}))))fetch("/api/e",{method:"POST",body:b,keepalive:true})}catch(e){}}
+var API="https://holahuesped.netlify.app/api/e",live=location.protocol==="https:"&&/github\.io$|netlify\.app$|holahuesped/.test(location.hostname);
+function track(t){if(!live||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{var b=JSON.stringify({t:t});if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:"text/plain"}))))fetch(API,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(e){}}
 var sent={};function ev(t){if(sent[t])return;sent[t]=1;track(t)}
 function modal(){var m=$("#modal");if(!m)return;
   $("#buy").onclick=function(){m.hidden=false;ev("pro_clic")};

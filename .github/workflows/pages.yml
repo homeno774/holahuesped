@@ -1,0 +1,31 @@
+name: Publicar web (GitHub Pages)
+on:
+  push:
+    branches: [main]
+    paths: ["site/public/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site/public }
+      - id: d
+        uses: actions/deploy-pages@v4
+      - name: Avisar a buscadores (IndexNow)
+        run: |
+          sleep 30
+          KEY=$(ls site/public | grep -E '^[0-9a-f]{32}\.txt$' | sed 's/\.txt//')
+          HOST=$(python3 -c "import re;print(re.search(r'<loc>https://([^/<]+)',open('site/public/sitemap.xml').read()).group(1))")
+          URLS=$(python3 -c "import re,json;print(json.dumps(re.findall(r'<loc>([^<]+)</loc>',open('site/public/sitemap.xml').read())))")
+          BASE=$(python3 -c "import re;print(re.search(r'<loc>([^<]+)</loc>',open('site/public/sitemap.xml').read()).group(1))")
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
+            -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"${BASE}${KEY}.txt\",\"urlList\":$URLS}" || true

@@ -9,7 +9,7 @@ CSS="body{margin:0;font:17px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans
 def page(slug,title,desc,body):
     h=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{BASE}/{slug}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><style>{CSS}</style></head><body><main><a class="top" href="./">🏠 HolaHuésped</a><h1>{e(title)}</h1>{body}
 <a class="cta" href="./#app">Crea gratis la guía completa de tu piso con estos textos ya traducidos<small>WiFi con QR, normas, reciclaje, salida y emergencias. Sin registro.</small></a>
-<footer>HolaHuésped · herramienta gratuita para anfitriones · <a href="legal.html">Información legal y privacidad</a> · Sin cookies ni datos personales.</footer></main><script>if(location.protocol==='https:'&&!/bot|crawl|spider|headless/i.test(navigator.userAgent)){{try{{navigator.sendBeacon('/api/e',new Blob([JSON.stringify({{t:'seo_{slug[:-5]}'}})],{{type:'text/plain'}}))}}catch(e){{}}}}</script></body></html>'''
+<footer>HolaHuésped · herramienta gratuita para anfitriones · <a href="legal.html">Información legal y privacidad</a> · Sin cookies ni datos personales.</footer></main><script>if(location.protocol==='https:'&&!/bot|crawl|spider|headless/i.test(navigator.userAgent)){{try{{navigator.sendBeacon('https://holahuesped.netlify.app/api/e',new Blob([JSON.stringify({{t:'seo_{slug[:-5]}'}})],{{type:'text/plain'}}))}}catch(e){{}}}}</script></body></html>'''
     (OUT/slug).write_text(h);return slug
 def blocks(keys,intro=""):
     out=[]
