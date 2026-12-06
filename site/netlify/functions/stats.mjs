@@ -15,6 +15,6 @@ export default async () => {
   return Response.json({
     generado: new Date().toISOString(), total, porDia,
     objetivo: { ...GOAL, dispuestos19, guias, cumplido: dispuestos19 >= GOAL.metaDispuestos19 && guias >= GOAL.metaGuias },
-  }, { headers: { "Cache-Control": "public, max-age=300" } });
+  }, { headers: { "Cache-Control": "no-store" } });
 };
 export const config = { path: "/api/stats" };
