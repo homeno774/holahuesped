@@ -102,6 +102,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
   @page{size:A4;margin:14mm}
 }
 #printArea{display:none}
+.fab{display:none}
+@media (max-width:860px){.fab.on{display:flex}.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:8px}.fab a{flex:1;text-align:center;box-shadow:0 6px 20px rgba(31,42,46,.25)}#app{padding-bottom:80px}.form input,.form textarea,.form select{font-size:16px!important}.tabs button{padding:9px 12px}}
+.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.cmp thead th{background:var(--teal);color:#fff}.cmp td:nth-child(2){background:#fff4ef;font-weight:700}
 .modal{position:fixed;inset:0;background:rgba(31,42,46,.55);display:grid;place-items:center;padding:16px;z-index:50}
 .modal[hidden]{display:none}
 .mbox{background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:24px;position:relative}
@@ -110,6 +113,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
 .fl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 10px}.fl input,.fl select,.fl textarea{display:block;width:100%;margin-top:4px;padding:9px 11px;border:1px solid #d8cfc4;border-radius:9px;font:inherit;font-size:16px}
 .mbox .cb{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0 12px}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HolaHuésped","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es","description":"Generador gratuito de guías de bienvenida en 5 idiomas para pisos turísticos, con QR del WiFi, normas traducidas y aviso de registro de viajeros.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<meta property="og:title" content="HolaHuésped · Guía de bienvenida en 5 idiomas para tu piso turístico">
+<meta property="og:description" content="Gratis, sin registro y sin suscripción. QR del WiFi, normas traducidas, reciclaje y aviso de registro de viajeros.">
+<meta name="referrer" content="no-referrer">
 </head>
 <body>
 <div id="site">
@@ -121,7 +128,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
 <div class="hero">
   <div>
     <h1>Tu guía de bienvenida, <em>en el idioma de cada huésped</em>.</h1>
-    <p class="lead">Rellenas un formulario en español y obtienes la guía de tu piso turístico en español e inglés, gratis: llegada, WiFi con código QR, normas de la casa, reciclaje, salida y teléfonos de emergencia. Lista para imprimir o compartir con un enlace. Francés, alemán e italiano, en la versión Pro que estamos preparando.</p>
+    <p class="lead">Rellenas un formulario en español y obtienes la guía de tu piso turístico en español, inglés, francés, alemán e italiano, gratis: llegada, WiFi con código QR, normas de la casa, reciclaje, salida y teléfonos de emergencia. Lista para imprimir o compartir con un enlace.</p>
     <a class="btn" href="#app">Crear mi guía gratis</a> &nbsp; <a class="btn ghost" href="#precio">¿Te interesa Pro?</a>
     <p class="flags">🇪🇸 🇬🇧 🇫🇷 🇩🇪 🇮🇹 · Sin registro · Sin suscripción · Tus datos no salen de tu navegador</p>
   </div>
@@ -148,13 +155,25 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
   </div>
 </div></section>
 
+<section id="comparar"><div class="wrap">
+  <h2>¿Por qué HolaHuésped?</h2>
+  <p class="sub">Pensado para anfitriones en España que no quieren otra suscripción ni otra cuenta.</p>
+  <div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th><th>HolaHuésped</th><th>Plataformas de guías por suscripción</th><th>Plantilla de Word o Canva</th></tr></thead><tbody>
+  <tr><th>Precio</th><td>Gratis</td><td>Cuota mensual, a menudo por alojamiento</td><td>Gratis</td></tr>
+  <tr><th>Registro</th><td>No hace falta</td><td>Cuenta obligatoria</td><td>Depende</td></tr>
+  <tr><th>Idiomas</th><td>5, con normas y avisos ya traducidos</td><td>Varía según el plan</td><td>Lo traduces tú</td></tr>
+  <tr><th>Adaptado a España</th><td>Registro de viajeros (RD 933/2021), contenedores, 112</td><td>Normalmente genérico</td><td>No</td></tr>
+  <tr><th>Tus datos</th><td>Se quedan en tu navegador</td><td>En los servidores de la plataforma</td><td>En tu ordenador</td></tr>
+  <tr><th>QR del WiFi</th><td>Automático</td><td>Habitual</td><td>Manual</td></tr>
+  </tbody></table></div>
+</div></section>
+
 <section id="app"><div class="wrap">
   <h2>Crea tu guía</h2>
-  <p class="sub">Los cambios se ven al momento a la derecha. Escribe los textos libres (instrucciones de acceso, recomendaciones…) en el idioma que prefieras: se muestran tal cual en todas las versiones. Todo lo demás se traduce automáticamente.</p>
+  <p class="sub">Escribe en español. Títulos, normas, horarios, reciclaje, salida, emergencias y el aviso de registro se traducen solos a los 5 idiomas. Tus textos libres (acceso, recomendaciones…) puedes traducirlos con un clic en Chrome para ordenador, o escribirlos tú en cada idioma.</p>
   <div class="appgrid">
     <div class="form" id="form">
-      <div class="pro-box" id="proBox"></div>
-      <fieldset><legend>Idiomas de la guía</legend><div class="langs" id="langs"></div></fieldset>
+            <fieldset><legend>Idiomas de la guía</legend><div class="langs" id="langs"></div></fieldset>
       <fieldset><legend>Alojamiento</legend>
         <label>Nombre del alojamiento<input type="text" data-k="name" placeholder="Apartamento Mar Azul"></label>
         <label>Tu nombre (anfitrión)<input type="text" data-k="host" placeholder="Lucía"></label>
@@ -197,6 +216,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
         <label class="cb"><input type="checkbox" data-k="reg" checked> Avisar del registro obligatorio de viajeros (España)</label>
       </fieldset>
       <p class="note">🔒 Tus datos se guardan solo en este navegador. No los enviamos a ningún servidor.</p>
+      <fieldset id="trBox"><legend>Traducir tus textos libres</legend>
+        <p class="note" id="trStatus">Traduce el mensaje de bienvenida, el acceso, el aparcamiento, los contenedores, otras normas y las recomendaciones a los idiomas elegidos. Se hace en tu propio ordenador con el traductor integrado de Chrome: el texto no sale de tu navegador.</p>
+        <button class="btn small" id="trAuto" type="button">🌍 Traducir automáticamente</button>
+        <div id="trManual"></div>
+      </fieldset>
       <button class="btn ghost small" id="reset" type="button">Empezar de cero</button>
     </div>
     <div class="sticky">
@@ -206,20 +230,20 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
         <button class="btn ghost small" id="mklink" type="button">🔗 Enlace para huéspedes</button>
       </div>
       <div id="shareOut"></div>
-      <div id="preview"></div>
+      <div id="preview" style="scroll-margin-top:12px"></div>
     </div>
   </div>
 </div></section>
 
 <section id="precio"><div class="wrap">
   <h2>Gratis. Y estudiando una versión Pro.</h2>
-  <p class="sub">La versión gratuita es completa y lo seguirá siendo. Estamos valorando una versión Pro sin suscripción para quien necesite más idiomas. Todavía no existe ni se vende: cuéntanos si te interesaría.</p>
+  <p class="sub">La versión gratuita es completa y lo seguirá siendo. Estamos valorando una versión Pro sin suscripción para anfitriones con varios pisos o que quieran su propia marca. Todavía no existe ni se vende: cuéntanos si te interesaría.</p>
   <div class="pricing">
     <div class="card"><h3>Gratis</h3><div class="price">0 €</div>
-      <ul class="check"><li>Español e inglés</li><li>QR del WiFi</li><li>PDF para imprimir</li><li>Enlace para huéspedes</li><li class="no">Francés, alemán e italiano</li><li class="no">Sin marca de agua</li></ul>
+      <ul class="check"><li>5 idiomas: español, inglés, francés, alemán e italiano</li><li>QR del WiFi</li><li>PDF para imprimir</li><li>Enlace para huéspedes con caducidad</li><li>Traducción de tus textos en tu navegador</li><li class="no">Sin marca de agua</li></ul>
       <a class="btn ghost" href="#app">Empezar</a></div>
     <div class="card pro"><span class="badge">EN ESTUDIO</span><h3>Pro</h3><div class="price">¿? <small>sin precio decidido · no está a la venta</small></div>
-      <ul class="check"><li>Todo lo gratuito</li><li>🇫🇷 Francés, 🇩🇪 alemán e 🇮🇹 italiano</li><li>Sin marca de agua</li><li>Alojamientos ilimitados</li><li>Pack de 8 mensajes para huéspedes en 5 idiomas (PDF: reserva, llegada, salida, reseña…)</li><li>Actualizaciones futuras incluidas</li></ul>
+      <ul class="check"><li>Todo lo gratuito</li><li>Sin marca de agua</li><li>Tu logo, foto y colores</li><li>Varios alojamientos guardados y duplicables</li><li>Pack de 8 mensajes para huéspedes en 5 idiomas</li><li>Pago único, sin suscripción</li></ul>
       <button class="btn" id="buy" type="button">Me interesa Pro</button>
       <p class="note" style="margin-top:10px">Pro todavía no está a la venta. Antes de lanzarlo queremos saber si de verdad os sería útil. Votar es anónimo y no te compromete a nada.</p></div>
   </div>
@@ -238,10 +262,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
   <p><b>HolaHuésped</b> · Guías de bienvenida para alojamientos turísticos.</p>
   <p>Proyecto personal gratuito y sin ánimo de lucro: sin publicidad, sin ventas y sin cobros. · <a href="legal.html">Aviso legal, privacidad y cookies</a>__CONTACT_FOOTER__</p>
   <p>Esta web no usa cookies ni recoge datos personales. Tu guía se guarda solo en tu navegador.</p>
-  <p>Recursos gratis: <a href="normas-de-la-casa-piso-turistico-en-ingles.html">Normas de la casa en 5 idiomas</a> · <a href="aviso-registro-viajeros-huespedes-idiomas.html">Aviso de registro de viajeros</a> · <a href="reciclaje-contenedores-colores-turistas.html">Reciclaje para turistas</a> · <a href="mensajes-airbnb-huespedes-plantillas-idiomas.html">Mensajes para huéspedes</a></p>
+  <p>Recursos gratis: <a href="generador-qr-wifi.html">Generador de QR del WiFi</a> · <a href="normas-de-la-casa-piso-turistico-en-ingles.html">Normas de la casa en 5 idiomas</a> · <a href="aviso-registro-viajeros-huespedes-idiomas.html">Aviso de registro de viajeros</a> · <a href="reciclaje-contenedores-colores-turistas.html">Reciclaje para turistas</a> · <a href="mensajes-airbnb-huespedes-plantillas-idiomas.html">Mensajes para huéspedes</a></p>
 </div></footer>
 </div>
 
+<div class="fab" id="fab"><a class="btn" href="#preview">👀 Ver mi guía</a><a class="btn ghost" style="background:#fff" href="#form">✏️ Editar</a></div>
 <div id="viewerRoot" style="display:none"></div>
 <div id="printArea"></div>
 <div class="toast" id="toast"></div>
@@ -272,22 +297,22 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
 (function(){
 "use strict";
 var PRO_HASH="__PRO_HASH__";
-var FREE_LANGS=["es","en"];
+var FREE_LANGS=["es","en","fr","de","it"];
 var LANGS=[["es","🇪🇸 Español"],["en","🇬🇧 English"],["fr","🇫🇷 Français"],["de","🇩🇪 Deutsch"],["it","🇮🇹 Italiano"]];
 var T={
-es:{hello:"Bienvenido",arrival:"Llegada",address:"Dirección",checkin:"Entrada desde",checkout:"Salida hasta",access:"Cómo entrar",parking:"Aparcamiento",wifi:"WiFi",network:"Red",password:"Contraseña",scan:"Escanea el código con la cámara para conectarte",rules:"Normas de la casa",smoke:"Prohibido fumar dentro del alojamiento.",party:"No se permiten fiestas ni eventos.",quiet:"Horario de silencio: de {a} a {b}. Respeta el descanso de los vecinos.",petsNo:"No se admiten mascotas.",petsYes:"Las mascotas son bienvenidas.",guests:"No se permiten visitas ni huéspedes que no estén registrados.",energy:"Apaga el aire acondicionado, la calefacción y las luces al salir.",shoes:"Por favor, quítate los zapatos dentro.",trash:"Basura y reciclaje",bins:"Contenedores",yellow:"Amarillo: envases de plástico, latas y briks",blue:"Azul: papel y cartón",green:"Verde: vidrio",brown:"Marrón: orgánico (restos de comida)",grey:"Gris: resto",out:"Antes de irte",oKeys:"Deja las llaves donde las encontraste.",oTrash:"Saca la basura a los contenedores.",oDishes:"Deja la vajilla limpia o dentro del lavavajillas.",oWindows:"Cierra las ventanas y apaga las luces.",recs:"Nuestras recomendaciones",phones:"Teléfonos útiles",host:"Anfitrión",emerg:"Emergencias (24 h, gratuito)",reg:"Registro de viajeros",regTxt:"La normativa española (Real Decreto 933/2021) obliga a los alojamientos a registrar los datos de identidad de los huéspedes. Por eso te pediremos tu documento de identidad o pasaporte. Gracias por tu colaboración.",enjoy:"¡Disfruta de tu estancia!",made:"Guía creada con HolaHuésped"},
-en:{hello:"Welcome",arrival:"Arrival",address:"Address",checkin:"Check-in from",checkout:"Check-out by",access:"How to get in",parking:"Parking",wifi:"WiFi",network:"Network",password:"Password",scan:"Scan the code with your camera to connect",rules:"House rules",smoke:"No smoking inside the property.",party:"No parties or events.",quiet:"Quiet hours: {a} to {b}. Please respect the neighbours.",petsNo:"No pets allowed.",petsYes:"Pets are welcome.",guests:"No visitors or unregistered guests.",energy:"Please switch off the air conditioning, heating and lights when you leave.",shoes:"Please take your shoes off inside.",trash:"Rubbish and recycling",bins:"Bins",yellow:"Yellow: plastic packaging, cans and cartons",blue:"Blue: paper and cardboard",green:"Green: glass",brown:"Brown: organic (food waste)",grey:"Grey: everything else",out:"Before you leave",oKeys:"Leave the keys where you found them.",oTrash:"Take the rubbish out to the bins.",oDishes:"Leave the dishes clean or in the dishwasher.",oWindows:"Close the windows and turn off the lights.",recs:"Our recommendations",phones:"Useful numbers",host:"Host",emerg:"Emergencies (24 h, free)",reg:"Guest registration",regTxt:"Spanish law (Royal Decree 933/2021) requires accommodation providers to register the identity details of their guests. This is why we will ask for your ID card or passport. Thank you for your cooperation.",enjoy:"Enjoy your stay!",made:"Guide made with HolaHuésped"},
-fr:{hello:"Bienvenue",arrival:"Arrivée",address:"Adresse",checkin:"Arrivée à partir de",checkout:"Départ avant",access:"Comment entrer",parking:"Stationnement",wifi:"WiFi",network:"Réseau",password:"Mot de passe",scan:"Scannez le code avec votre appareil photo pour vous connecter",rules:"Règlement intérieur",smoke:"Il est interdit de fumer à l'intérieur du logement.",party:"Les fêtes et événements ne sont pas autorisés.",quiet:"Heures de silence : de {a} à {b}. Merci de respecter le repos des voisins.",petsNo:"Les animaux ne sont pas acceptés.",petsYes:"Les animaux sont les bienvenus.",guests:"Pas de visiteurs ni de personnes non enregistrées.",energy:"Merci d'éteindre la climatisation, le chauffage et les lumières en partant.",shoes:"Merci de retirer vos chaussures à l'intérieur.",trash:"Déchets et recyclage",bins:"Conteneurs",yellow:"Jaune : emballages plastiques, canettes et briques",blue:"Bleu : papier et carton",green:"Vert : verre",brown:"Marron : déchets organiques",grey:"Gris : autres déchets",out:"Avant de partir",oKeys:"Laissez les clés là où vous les avez trouvées.",oTrash:"Sortez les poubelles dans les conteneurs.",oDishes:"Laissez la vaisselle propre ou dans le lave-vaisselle.",oWindows:"Fermez les fenêtres et éteignez les lumières.",recs:"Nos recommandations",phones:"Numéros utiles",host:"Hôte",emerg:"Urgences (24 h/24, gratuit)",reg:"Enregistrement des voyageurs",regTxt:"La loi espagnole (Décret royal 933/2021) oblige les hébergements à enregistrer l'identité de leurs voyageurs. C'est pourquoi nous vous demanderons votre carte d'identité ou votre passeport. Merci de votre collaboration.",enjoy:"Bon séjour !",made:"Guide créé avec HolaHuésped"},
-de:{hello:"Willkommen",arrival:"Anreise",address:"Adresse",checkin:"Check-in ab",checkout:"Check-out bis",access:"So kommen Sie hinein",parking:"Parken",wifi:"WLAN",network:"Netzwerk",password:"Passwort",scan:"Scannen Sie den Code mit Ihrer Kamera, um sich zu verbinden",rules:"Hausordnung",smoke:"Rauchen ist in der Unterkunft nicht erlaubt.",party:"Partys und Veranstaltungen sind nicht erlaubt.",quiet:"Ruhezeiten: {a} bis {b} Uhr. Bitte nehmen Sie Rücksicht auf die Nachbarn.",petsNo:"Haustiere sind nicht erlaubt.",petsYes:"Haustiere sind willkommen.",guests:"Keine Besucher oder nicht angemeldeten Gäste.",energy:"Bitte schalten Sie beim Verlassen Klimaanlage, Heizung und Licht aus.",shoes:"Bitte ziehen Sie drinnen die Schuhe aus.",trash:"Müll und Recycling",bins:"Container",yellow:"Gelb: Plastikverpackungen, Dosen und Getränkekartons",blue:"Blau: Papier und Pappe",green:"Grün: Glas",brown:"Braun: Biomüll (Essensreste)",grey:"Grau: Restmüll",out:"Vor der Abreise",oKeys:"Lassen Sie die Schlüssel dort, wo Sie sie gefunden haben.",oTrash:"Bringen Sie den Müll zu den Containern.",oDishes:"Hinterlassen Sie das Geschirr sauber oder in der Spülmaschine.",oWindows:"Schließen Sie die Fenster und schalten Sie das Licht aus.",recs:"Unsere Empfehlungen",phones:"Nützliche Nummern",host:"Gastgeber",emerg:"Notruf (24 h, kostenlos)",reg:"Gästeregistrierung",regTxt:"Das spanische Gesetz (Königliches Dekret 933/2021) verpflichtet Unterkünfte, die Identitätsdaten ihrer Gäste zu registrieren. Deshalb bitten wir Sie um Ihren Personalausweis oder Reisepass. Vielen Dank für Ihr Verständnis.",enjoy:"Schönen Aufenthalt!",made:"Erstellt mit HolaHuésped"},
-it:{hello:"Benvenuti",arrival:"Arrivo",address:"Indirizzo",checkin:"Check-in dalle",checkout:"Check-out entro le",access:"Come entrare",parking:"Parcheggio",wifi:"WiFi",network:"Rete",password:"Password",scan:"Inquadra il codice con la fotocamera per connetterti",rules:"Regole della casa",smoke:"Vietato fumare all'interno dell'alloggio.",party:"Non sono ammesse feste o eventi.",quiet:"Orario di silenzio: dalle {a} alle {b}. Rispetta il riposo dei vicini.",petsNo:"Non sono ammessi animali.",petsYes:"Gli animali sono i benvenuti.",guests:"Non sono ammessi visitatori né ospiti non registrati.",energy:"Spegni aria condizionata, riscaldamento e luci quando esci.",shoes:"Per favore, togliti le scarpe all'interno.",trash:"Rifiuti e raccolta differenziata",bins:"Cassonetti",yellow:"Giallo: imballaggi di plastica, lattine e cartoni per bevande",blue:"Blu: carta e cartone",green:"Verde: vetro",brown:"Marrone: organico (avanzi di cibo)",grey:"Grigio: indifferenziato",out:"Prima di partire",oKeys:"Lascia le chiavi dove le hai trovate.",oTrash:"Porta la spazzatura nei cassonetti.",oDishes:"Lascia le stoviglie pulite o nella lavastoviglie.",oWindows:"Chiudi le finestre e spegni le luci.",recs:"I nostri consigli",phones:"Numeri utili",host:"Host",emerg:"Emergenze (24 h, gratuito)",reg:"Registrazione degli ospiti",regTxt:"La legge spagnola (Regio Decreto 933/2021) obbliga gli alloggi a registrare i dati d'identità degli ospiti. Per questo ti chiederemo la carta d'identità o il passaporto. Grazie per la collaborazione.",enjoy:"Buon soggiorno!",made:"Guida creata con HolaHuésped"}
+es:{hello:"Bienvenido",arrival:"Llegada",address:"Dirección",checkin:"Entrada desde",checkout:"Salida hasta",access:"Cómo entrar",parking:"Aparcamiento",wifi:"WiFi",network:"Red",password:"Contraseña",scan:"Escanea el código con la cámara para conectarte",rules:"Normas de la casa",smoke:"Prohibido fumar dentro del alojamiento.",party:"No se permiten fiestas ni eventos.",quiet:"Horario de silencio: de {a} a {b}. Respeta el descanso de los vecinos.",petsNo:"No se admiten mascotas.",petsYes:"Las mascotas son bienvenidas.",guests:"No se permiten visitas ni huéspedes que no estén registrados.",energy:"Apaga el aire acondicionado, la calefacción y las luces al salir.",shoes:"Por favor, quítate los zapatos dentro.",trash:"Basura y reciclaje",bins:"Contenedores",yellow:"Amarillo: envases de plástico, latas y briks",blue:"Azul: papel y cartón",green:"Verde: vidrio",brown:"Marrón: orgánico (restos de comida)",grey:"Gris: resto",out:"Antes de irte",oKeys:"Deja las llaves donde las encontraste.",oTrash:"Saca la basura a los contenedores.",oDishes:"Deja la vajilla limpia o dentro del lavavajillas.",oWindows:"Cierra las ventanas y apaga las luces.",recs:"Nuestras recomendaciones",phones:"Teléfonos útiles",host:"Anfitrión",emerg:"Emergencias (24 h, gratuito)",reg:"Registro de viajeros",regTxt:"La normativa española (Real Decreto 933/2021) obliga a los alojamientos a registrar los datos de identidad de los huéspedes. Por eso te pediremos tu documento de identidad o pasaporte. Gracias por tu colaboración.",enjoy:"¡Disfruta de tu estancia!",made:"Guía creada con HolaHuésped",privPass:"La contraseña te la enviaremos por mensaje privado.",privAccess:"Te enviaremos las instrucciones de acceso por mensaje privado antes de tu llegada.",expired:"Este enlace ha caducado. Pide al anfitrión uno nuevo."},
+en:{hello:"Welcome",arrival:"Arrival",address:"Address",checkin:"Check-in from",checkout:"Check-out by",access:"How to get in",parking:"Parking",wifi:"WiFi",network:"Network",password:"Password",scan:"Scan the code with your camera to connect",rules:"House rules",smoke:"No smoking inside the property.",party:"No parties or events.",quiet:"Quiet hours: {a} to {b}. Please respect the neighbours.",petsNo:"No pets allowed.",petsYes:"Pets are welcome.",guests:"No visitors or unregistered guests.",energy:"Please switch off the air conditioning, heating and lights when you leave.",shoes:"Please take your shoes off inside.",trash:"Rubbish and recycling",bins:"Bins",yellow:"Yellow: plastic packaging, cans and cartons",blue:"Blue: paper and cardboard",green:"Green: glass",brown:"Brown: organic (food waste)",grey:"Grey: everything else",out:"Before you leave",oKeys:"Leave the keys where you found them.",oTrash:"Take the rubbish out to the bins.",oDishes:"Leave the dishes clean or in the dishwasher.",oWindows:"Close the windows and turn off the lights.",recs:"Our recommendations",phones:"Useful numbers",host:"Host",emerg:"Emergencies (24 h, free)",reg:"Guest registration",regTxt:"Spanish law (Royal Decree 933/2021) requires accommodation providers to register the identity details of their guests. This is why we will ask for your ID card or passport. Thank you for your cooperation.",enjoy:"Enjoy your stay!",made:"Guide made with HolaHuésped",privPass:"We will send you the password in a private message.",privAccess:"We will send you the access instructions in a private message before you arrive.",expired:"This link has expired. Please ask your host for a new one."},
+fr:{hello:"Bienvenue",arrival:"Arrivée",address:"Adresse",checkin:"Arrivée à partir de",checkout:"Départ avant",access:"Comment entrer",parking:"Stationnement",wifi:"WiFi",network:"Réseau",password:"Mot de passe",scan:"Scannez le code avec votre appareil photo pour vous connecter",rules:"Règlement intérieur",smoke:"Il est interdit de fumer à l'intérieur du logement.",party:"Les fêtes et événements ne sont pas autorisés.",quiet:"Heures de silence : de {a} à {b}. Merci de respecter le repos des voisins.",petsNo:"Les animaux ne sont pas acceptés.",petsYes:"Les animaux sont les bienvenus.",guests:"Pas de visiteurs ni de personnes non enregistrées.",energy:"Merci d'éteindre la climatisation, le chauffage et les lumières en partant.",shoes:"Merci de retirer vos chaussures à l'intérieur.",trash:"Déchets et recyclage",bins:"Conteneurs",yellow:"Jaune : emballages plastiques, canettes et briques",blue:"Bleu : papier et carton",green:"Vert : verre",brown:"Marron : déchets organiques",grey:"Gris : autres déchets",out:"Avant de partir",oKeys:"Laissez les clés là où vous les avez trouvées.",oTrash:"Sortez les poubelles dans les conteneurs.",oDishes:"Laissez la vaisselle propre ou dans le lave-vaisselle.",oWindows:"Fermez les fenêtres et éteignez les lumières.",recs:"Nos recommandations",phones:"Numéros utiles",host:"Hôte",emerg:"Urgences (24 h/24, gratuit)",reg:"Enregistrement des voyageurs",regTxt:"La loi espagnole (Décret royal 933/2021) oblige les hébergements à enregistrer l'identité de leurs voyageurs. C'est pourquoi nous vous demanderons votre carte d'identité ou votre passeport. Merci de votre collaboration.",enjoy:"Bon séjour !",made:"Guide créé avec HolaHuésped",privPass:"Nous vous enverrons le mot de passe par message privé.",privAccess:"Nous vous enverrons les instructions d'accès par message privé avant votre arrivée.",expired:"Ce lien a expiré. Demandez-en un nouveau à votre hôte."},
+de:{hello:"Willkommen",arrival:"Anreise",address:"Adresse",checkin:"Check-in ab",checkout:"Check-out bis",access:"So kommen Sie hinein",parking:"Parken",wifi:"WLAN",network:"Netzwerk",password:"Passwort",scan:"Scannen Sie den Code mit Ihrer Kamera, um sich zu verbinden",rules:"Hausordnung",smoke:"Rauchen ist in der Unterkunft nicht erlaubt.",party:"Partys und Veranstaltungen sind nicht erlaubt.",quiet:"Ruhezeiten: {a} bis {b} Uhr. Bitte nehmen Sie Rücksicht auf die Nachbarn.",petsNo:"Haustiere sind nicht erlaubt.",petsYes:"Haustiere sind willkommen.",guests:"Keine Besucher oder nicht angemeldeten Gäste.",energy:"Bitte schalten Sie beim Verlassen Klimaanlage, Heizung und Licht aus.",shoes:"Bitte ziehen Sie drinnen die Schuhe aus.",trash:"Müll und Recycling",bins:"Container",yellow:"Gelb: Plastikverpackungen, Dosen und Getränkekartons",blue:"Blau: Papier und Pappe",green:"Grün: Glas",brown:"Braun: Biomüll (Essensreste)",grey:"Grau: Restmüll",out:"Vor der Abreise",oKeys:"Lassen Sie die Schlüssel dort, wo Sie sie gefunden haben.",oTrash:"Bringen Sie den Müll zu den Containern.",oDishes:"Hinterlassen Sie das Geschirr sauber oder in der Spülmaschine.",oWindows:"Schließen Sie die Fenster und schalten Sie das Licht aus.",recs:"Unsere Empfehlungen",phones:"Nützliche Nummern",host:"Gastgeber",emerg:"Notruf (24 h, kostenlos)",reg:"Gästeregistrierung",regTxt:"Das spanische Gesetz (Königliches Dekret 933/2021) verpflichtet Unterkünfte, die Identitätsdaten ihrer Gäste zu registrieren. Deshalb bitten wir Sie um Ihren Personalausweis oder Reisepass. Vielen Dank für Ihr Verständnis.",enjoy:"Schönen Aufenthalt!",made:"Erstellt mit HolaHuésped",privPass:"Das Passwort schicken wir Ihnen per Privatnachricht.",privAccess:"Die Zugangsinformationen schicken wir Ihnen vor der Anreise per Privatnachricht.",expired:"Dieser Link ist abgelaufen. Bitten Sie Ihren Gastgeber um einen neuen."},
+it:{hello:"Benvenuti",arrival:"Arrivo",address:"Indirizzo",checkin:"Check-in dalle",checkout:"Check-out entro le",access:"Come entrare",parking:"Parcheggio",wifi:"WiFi",network:"Rete",password:"Password",scan:"Inquadra il codice con la fotocamera per connetterti",rules:"Regole della casa",smoke:"Vietato fumare all'interno dell'alloggio.",party:"Non sono ammesse feste o eventi.",quiet:"Orario di silenzio: dalle {a} alle {b}. Rispetta il riposo dei vicini.",petsNo:"Non sono ammessi animali.",petsYes:"Gli animali sono i benvenuti.",guests:"Non sono ammessi visitatori né ospiti non registrati.",energy:"Spegni aria condizionata, riscaldamento e luci quando esci.",shoes:"Per favore, togliti le scarpe all'interno.",trash:"Rifiuti e raccolta differenziata",bins:"Cassonetti",yellow:"Giallo: imballaggi di plastica, lattine e cartoni per bevande",blue:"Blu: carta e cartone",green:"Verde: vetro",brown:"Marrone: organico (avanzi di cibo)",grey:"Grigio: indifferenziato",out:"Prima di partire",oKeys:"Lascia le chiavi dove le hai trovate.",oTrash:"Porta la spazzatura nei cassonetti.",oDishes:"Lascia le stoviglie pulite o nella lavastoviglie.",oWindows:"Chiudi le finestre e spegni le luci.",recs:"I nostri consigli",phones:"Numeri utili",host:"Host",emerg:"Emergenze (24 h, gratuito)",reg:"Registrazione degli ospiti",regTxt:"La legge spagnola (Regio Decreto 933/2021) obbliga gli alloggi a registrare i dati d'identità degli ospiti. Per questo ti chiederemo la carta d'identità o il passaporto. Grazie per la collaborazione.",enjoy:"Buon soggiorno!",made:"Guida creata con HolaHuésped",privPass:"Ti invieremo la password con un messaggio privato.",privAccess:"Ti invieremo le istruzioni di accesso con un messaggio privato prima dell'arrivo.",expired:"Questo link è scaduto. Chiedine uno nuovo al tuo host."}
 };
-var DEF={langs:["es","en"],name:"",host:"",welcome:"",address:"",checkin:"16:00",checkout:"11:00",access:"",parking:"",ssid:"",wifipass:"",r_smoke:true,r_party:true,r_quiet:true,qfrom:"23:00",qto:"08:00",pets:"no",r_guests:true,r_energy:true,r_shoes:false,rules_extra:"",recycle:true,bins:"",o_keys:true,o_trash:true,o_dishes:true,o_windows:true,recs:"",phone:"",phones:"",reg:true};
+var DEF={tr:{},langs:["es","en","fr","de"],name:"",host:"",welcome:"",address:"",checkin:"16:00",checkout:"11:00",access:"",parking:"",ssid:"",wifipass:"",r_smoke:true,r_party:true,r_quiet:true,qfrom:"23:00",qto:"08:00",pets:"no",r_guests:true,r_energy:true,r_shoes:false,rules_extra:"",recycle:true,bins:"",o_keys:true,o_trash:true,o_dishes:true,o_windows:true,recs:"",phone:"",phones:"",reg:true};
 var KEY="holahuesped.v1",PKEY="holahuesped.pro";
 var S={},cur="es";
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function isPro(){try{return localStorage.getItem(PKEY)==="1"}catch(e){return false}}
-function load(){var d={};try{d=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}S=Object.assign({},DEF,d)}
+function isPro(){return false}
+function load(){var d={};try{d=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}S=Object.assign({},DEF,d);S.tr=JSON.parse(JSON.stringify(d.tr||{}));S.langs=(S.langs||DEF.langs).slice()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function allowed(l){return isPro()||FREE_LANGS.indexOf(l)>=0}
 function wifiEsc(s){return String(s).replace(/([\\;,":])/g,"\\$1")}
@@ -295,19 +320,23 @@ function qrImg(text,ec){
   if(typeof qrcode!=="function")return "";
   try{var q=qrcode(0,ec||"M");q.addData(text,"Byte");q.make();return q.createDataURL(4,2)}catch(e){return ""}
 }
+var TRK=["welcome","access","parking","bins","rules_extra","recs"],TRL={welcome:"Mensaje de bienvenida",access:"Cómo entrar",parking:"Aparcamiento",bins:"Contenedores",rules_extra:"Otras normas",recs:"Recomendaciones"};
+function tx(d,l,k){return (d.tr&&d.tr[l]&&d.tr[l][k])||d[k]}
 function lines(s){return String(s||"").split(/\n/).map(function(x){return x.trim()}).filter(Boolean)}
 function guideHTML(d,l,pro){
   var t=T[l],h=[];
   h.push('<div class="guide" lang="'+l+'"><div class="g-head"><div><div class="g-hello">'+esc(t.hello)+'</div><h1>'+esc(d.name||(l==="es"?"Tu alojamiento":"Your home"))+'</h1></div>'+(d.host?'<div class="note">'+esc(t.host)+': <b>'+esc(d.host)+'</b></div>':'')+'</div>');
-  if(d.welcome)h.push('<p class="pre">'+esc(d.welcome)+'</p>');
+  if(tx(d,l,"welcome"))h.push('<p class="pre">'+esc(tx(d,l,"welcome"))+'</p>');
   h.push('<h2>🔑 '+t.arrival+'</h2><div class="kv">');
   if(d.address)h.push('<b>'+t.address+'</b><span>'+esc(d.address)+'</span>');
   if(d.checkin)h.push('<b>'+t.checkin+'</b><span>'+esc(d.checkin)+'</span>');
   if(d.checkout)h.push('<b>'+t.checkout+'</b><span>'+esc(d.checkout)+'</span>');
-  if(d.parking)h.push('<b>'+t.parking+'</b><span>'+esc(d.parking)+'</span>');
+  if(tx(d,l,"parking"))h.push('<b>'+t.parking+'</b><span>'+esc(tx(d,l,"parking"))+'</span>');
   h.push('</div>');
-  if(d.access)h.push('<p><b>'+t.access+':</b></p><p class="pre">'+esc(d.access)+'</p>');
-  if(d.ssid){
+  if(d.hideAccess)h.push('<p><b>'+t.access+':</b></p><p class="note">🔒 '+t.privAccess+'</p>');
+  else if(tx(d,l,"access"))h.push('<p><b>'+t.access+':</b></p><p class="pre">'+esc(tx(d,l,"access"))+'</p>');
+  if(d.ssid&&d.hidePass){h.push('<h2>📶 '+t.wifi+'</h2><div class="wifi"><div><div><b>'+t.network+':</b> '+esc(d.ssid)+'</div><div class="note">🔒 '+t.privPass+'</div></div></div>')}
+  else if(d.ssid){
     var src=qrImg("WIFI:T:"+(d.wifipass?"WPA":"nopass")+";S:"+wifiEsc(d.ssid)+";"+(d.wifipass?"P:"+wifiEsc(d.wifipass)+";":"")+";","M");
     h.push('<h2>📶 '+t.wifi+'</h2><div class="wifi">'+(src?'<img alt="QR WiFi" src="'+src+'">':'')+'<div><div><b>'+t.network+':</b> '+esc(d.ssid)+'</div>'+(d.wifipass?'<div><b>'+t.password+':</b> <code>'+esc(d.wifipass)+'</code></div>':'')+'<div class="note">'+t.scan+'</div></div></div>');
   }
@@ -316,13 +345,13 @@ function guideHTML(d,l,pro){
   if(d.r_quiet)r.push(t.quiet.replace("{a}",d.qfrom||"23:00").replace("{b}",d.qto||"08:00"));
   if(d.pets==="no")r.push(t.petsNo);if(d.pets==="yes")r.push(t.petsYes);
   if(d.r_guests)r.push(t.guests);if(d.r_energy)r.push(t.energy);if(d.r_shoes)r.push(t.shoes);
-  var rx=lines(d.rules_extra);
+  var rx=lines(tx(d,l,"rules_extra"));
   if(r.length||rx.length)h.push('<h2>📋 '+t.rules+'</h2><ul>'+r.concat(rx).map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>');
-  if(d.recycle||d.bins){h.push('<h2>♻️ '+t.trash+'</h2>');if(d.bins)h.push('<p><b>'+t.bins+':</b> '+esc(d.bins)+'</p>');
+  if(d.recycle||tx(d,l,"bins")){h.push('<h2>♻️ '+t.trash+'</h2>');if(tx(d,l,"bins"))h.push('<p><b>'+t.bins+':</b> '+esc(tx(d,l,"bins"))+'</p>');
     if(d.recycle)h.push('<ul><li>🟡 '+t.yellow+'</li><li>🔵 '+t.blue+'</li><li>🟢 '+t.green+'</li><li>🟤 '+t.brown+'</li><li>⚪ '+t.grey+'</li></ul>');}
   var o=[];if(d.o_keys)o.push(t.oKeys);if(d.o_trash)o.push(t.oTrash);if(d.o_dishes)o.push(t.oDishes);if(d.o_windows)o.push(t.oWindows);
   h.push('<h2>🧳 '+t.out+'</h2>'+(d.checkout?'<p><b>'+t.checkout+' '+esc(d.checkout)+'</b></p>':'')+(o.length?'<ul>'+o.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ul>':''));
-  var rc=lines(d.recs);if(rc.length)h.push('<h2>⭐ '+t.recs+'</h2><ul>'+rc.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>');
+  var rc=lines(tx(d,l,"recs"));if(rc.length)h.push('<h2>⭐ '+t.recs+'</h2><ul>'+rc.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>');
   h.push('<h2>📞 '+t.phones+'</h2><div class="kv">');
   if(d.phone)h.push('<b>'+t.host+'</b><span>'+esc(d.phone)+'</span>');
   h.push('<b>'+t.emerg+'</b><span><b>112</b></span>');
@@ -346,9 +375,9 @@ function compact(d){var o={};Object.keys(DEF).forEach(function(k){if(JSON.string
 function toast(m){var e=$("#toast");e.textContent=m;e.classList.add("show");setTimeout(function(){e.classList.remove("show")},2200)}
 
 /* ---- viewer mode ---- */
-function viewer(hash){
+function viewer(hash){var fb=$("#fab");if(fb)fb.remove();
   $("#site").style.display="none";var root=$("#viewerRoot");root.style.display="block";
-  unpack(hash).then(function(o){track("guia_vista");
+  unpack(hash).then(function(o){track("guia_vista");if(o.d&&o.d.exp&&new Date().toISOString().slice(0,10)>o.d.exp){var L=(navigator.language||"es").slice(0,2);root.innerHTML='<div class="viewer"><div class="guide"><p>⏳ '+(T[L]||T.en).expired+'</p></div></div>';return}
     var d=Object.assign({},DEF,o.d||{}),pro=!!o.p,ls=(d.langs||["es"]).filter(function(l){return T[l]});
     var pref=(navigator.language||"es").slice(0,2),l=ls.indexOf(pref)>=0?pref:(ls.indexOf("en")>=0?"en":ls[0]);
     function draw(){root.innerHTML='<div class="viewer"><div class="tabs" style="margin-bottom:12px">'+ls.map(function(x){return'<button data-l="'+x+'" class="'+(x===l?"on":"")+'">'+LANGS.filter(function(L){return L[0]===x})[0][1]+'</button>'}).join("")+'</div>'+guideHTML(d,l,pro)+(pro?'':'<p class="note" style="text-align:center;margin-top:16px"><a href="'+location.pathname+'">HolaHuésped</a></p>')+'</div>';
@@ -381,17 +410,23 @@ function render(){
 function bindForm(){
   document.querySelectorAll("#form [data-k]").forEach(function(el){var k=el.dataset.k;
     if(el.type==="checkbox")el.checked=!!S[k];else el.value=S[k]==null?"":S[k];
-    el.addEventListener(el.type==="checkbox"||el.tagName==="SELECT"?"change":"input",function(){S[k]=el.type==="checkbox"?el.checked:el.value;save();render();$("#shareOut").innerHTML=""})});
+    el.addEventListener(el.type==="checkbox"||el.tagName==="SELECT"?"change":"input",function(){S[k]=el.type==="checkbox"?el.checked:el.value;save();render();if(trDraw&&TRK.indexOf(k)>=0)trDraw();$("#shareOut").innerHTML=""})});
 }
 function init(){
-  load();bindForm();modal();ev("visita");renderPro();renderLangs();render();
+  load();bindForm();modal();ev("visita");if("IntersectionObserver" in window){new IntersectionObserver(function(es){$("#fab").classList.toggle("on",es[0].isIntersecting)}).observe($("#app"))}renderLangs();render();trInit();
   $("#print").onclick=function(){ev("imprimir");$("#printArea").innerHTML=activeLangs().map(function(l){return guideHTML(S,l,isPro())}).join("");window.print()};
-  $("#reset").onclick=function(){var b=$("#reset");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="¿Seguro? Pulsa otra vez para borrar";setTimeout(function(){delete b.dataset.armed;b.textContent="Empezar de cero"},4000);return}delete b.dataset.armed;b.textContent="Empezar de cero";{S=Object.assign({},DEF);save();bindForm();renderLangs();render();$("#shareOut").innerHTML=""}};
-  $("#mklink").onclick=function(){var d=compact(S);d.langs=activeLangs();
+  $("#reset").onclick=function(){var b=$("#reset");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="¿Seguro? Pulsa otra vez para borrar";setTimeout(function(){delete b.dataset.armed;b.textContent="Empezar de cero"},4000);return}delete b.dataset.armed;b.textContent="Empezar de cero";{S=Object.assign({},DEF,{tr:{},langs:DEF.langs.slice()});save();if(trDraw)trDraw();bindForm();renderLangs();render();$("#shareOut").innerHTML=""}};
+  $("#mklink").onclick=function(){
+    $("#shareOut").innerHTML='<div class="card share"><div style="flex:1;min-width:220px"><b>Enlace para huéspedes</b><p class="note">La guía viaja dentro del propio enlace: no se guarda en ningún servidor, pero cualquiera que reciba el enlace puede leerla. Por eso, por defecto, la contraseña WiFi y las instrucciones de acceso no se incluyen.</p><label class="cb"><input type="checkbox" id="shPass" checked> Ocultar la contraseña WiFi</label><label class="cb"><input type="checkbox" id="shAcc" checked> Ocultar cómo entrar (llaves, códigos)</label><label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:8px 0">Caduca el (opcional)<input type="date" id="shExp" style="display:block;margin-top:4px;padding:8px;border:1px solid #d8cfc4;border-radius:8px;font:inherit"></label><button class="btn small" id="shGo" type="button">Crear enlace</button></div></div>';
+    $("#shGo").onclick=mkLink};
+  function mkLink(){var d=JSON.parse(JSON.stringify(compact(S)));d.langs=activeLangs();
+    if($("#shPass").checked){delete d.wifipass;d.hidePass=1}
+    if($("#shAcc").checked){delete d.access;if(d.tr)Object.keys(d.tr).forEach(function(l){if(d.tr[l])delete d.tr[l].access});if(S.access)d.hideAccess=1}
+    if($("#shExp").value)d.exp=$("#shExp").value;
     ev("enlace");pack({d:d,p:isPro()?1:0}).then(function(z){var url=location.href.split("#")[0]+"#g="+z;
       var q=url.length<=1800?qrImg(url,"L"):"";
       $("#shareOut").innerHTML='<div class="card share">'+(q?'<img alt="QR de la guía" src="'+q+'">':'')+'<div style="flex:1;min-width:220px"><b>Enlace listo</b><p class="note">Pégalo en tu mensaje de llegada de Airbnb/Booking o WhatsApp. '+(q?'El QR abre la guía en el móvil del huésped.':'La guía es larga para un QR: comparte el enlace.')+'</p><input type="text" readonly value="'+esc(url)+'" style="width:100%;padding:8px;border:1px solid #d8cfc4;border-radius:8px" onclick="this.select()"><p><button class="btn small" id="cp" type="button">Copiar enlace</button> <a class="btn ghost small" href="'+esc(url)+'" target="_blank" rel="noopener">Abrir</a></p></div></div>';
-      $("#cp").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast("Enlace copiado")},function(){toast("Selecciona y copia el enlace")})}})};
+      $("#cp").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast("Enlace copiado")},function(){toast("Selecciona y copia el enlace")})}})}
 }
 var API="https://holahuesped.netlify.app/api/e",live=location.protocol==="https:"&&/github\.io$|netlify\.app$|holahuesped/.test(location.hostname);
 function track(t){if(!live||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{var b=JSON.stringify({t:t});if(!(navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:"text/plain"}))))fetch(API,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(e){}}
@@ -404,6 +439,25 @@ function modal(){var m=$("#modal");if(!m)return;
     if(!pr){$("#ierr").textContent="Elige una opción.";return}
     if(!sent.voto){sent.voto=1;track("pago_"+pr.value);track("aloj_"+f.querySelector("[name=aloj]").value)}
     f.hidden=true;$("#ithanks").hidden=false}}
+var trDraw=null;
+function trInit(){
+  var box=$("#trManual");
+  function draw(){var ls=activeLangs().filter(function(l){return l!=="es"});
+    box.innerHTML=ls.map(function(l){var L=LANGS.filter(function(x){return x[0]===l})[0][1];
+      return '<details style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">'+L+': revisar o escribir a mano</summary>'+TRK.filter(function(k){return S[k]}).map(function(k){
+        return '<label style="margin-top:8px">'+TRL[k]+'<textarea data-tl="'+l+'" data-tk="'+k+'">'+esc((S.tr[l]||{})[k]||"")+'</textarea></label>'}).join("")+(TRK.some(function(k){return S[k]})?'':'<p class="note">Aún no has escrito textos libres.</p>')+'</details>'}).join("");
+    box.querySelectorAll("[data-tl]").forEach(function(el){el.oninput=function(){var l=el.dataset.tl,k=el.dataset.tk;S.tr[l]=S.tr[l]||{};S.tr[l][k]=el.value;save();render()}})}
+  trDraw=draw;draw();var old=renderLangs;renderLangs=function(){old();draw()};
+  var st=$("#trStatus"),btn=$("#trAuto");
+  if(!("Translator" in self)){btn.disabled=true;btn.textContent="Traducción automática no disponible en este navegador";st.textContent+=" Tu navegador no la incluye (solo Chrome o Edge de ordenador): puedes escribir cada idioma a mano abajo, o usar cualquier traductor y pegar el resultado.";return}
+  btn.onclick=function(){var ls=activeLangs().filter(function(l){return l!=="es"}),keys=TRK.filter(function(k){return S[k]});
+    if(!keys.length){toast("Escribe primero algún texto libre");return}
+    btn.disabled=true;var done=0;
+    (function next(i){if(i>=ls.length){btn.disabled=false;btn.textContent="🌍 Traducir de nuevo";toast("Textos traducidos: revísalos abajo");draw();render();ev("traducir");return}
+      var l=ls[i];btn.textContent="Traduciendo a "+l.toUpperCase()+"…";
+      Translator.create({sourceLanguage:"es",targetLanguage:l}).then(function(tr){
+        return keys.reduce(function(p,k){return p.then(function(){return tr.translate(S[k]).then(function(out){S.tr[l]=S.tr[l]||{};S.tr[l][k]=out})})},Promise.resolve())
+      }).then(function(){save();next(i+1)}).catch(function(){toast("No se pudo traducir a "+l.toUpperCase());next(i+1)})})(0)}}
 window.HH={guideHTML:guideHTML,pack:pack,unpack:unpack,T:T,DEF:DEF};
 var m=location.hash.match(/^#g=(.+)$/);
 if(m)viewer(m[1]);else init();

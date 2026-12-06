@@ -1,7 +1,7 @@
 // Anonymous event counter. Stores ONLY daily counts per event name.
 // No IP, user agent, cookies or identifiers are read or stored.
 import { getStore } from "@netlify/blobs";
-const OK = /^(prueba|visita|guia_vista|enlace|imprimir|pro_clic|pago_(0|9|19|29|49)|aloj_(0|1|2-3|4-10|11\+)|seo_[a-z0-9-]{3,60})$/;
+const OK = /^(prueba|traducir|visita|guia_vista|enlace|imprimir|pro_clic|pago_(0|9|19|29|49)|aloj_(0|1|2-3|4-10|11\+)|seo_[a-z0-9-]{3,60})$/;
 export default async (req) => {
   if (req.method !== "POST") return new Response(null, { status: 405 });
   let t;

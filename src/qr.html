@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de código QR del WiFi gratis (para Airbnb y pisos turísticos)</title>
+<meta name="description" content="Crea gratis un código QR para que tus huéspedes se conecten al WiFi sin teclear la contraseña. Cartel imprimible en 5 idiomas. Sin registro: la contraseña no sale de tu navegador.">
+<link rel="canonical" href="__BASE__/generador-qr-wifi.html">
+<meta name="referrer" content="no-referrer">
+<style>
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2a2e;background:#fbf7f2}
+main{max-width:860px;margin:0 auto;padding:24px 20px 60px}a{color:#245c63}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.5px;margin:14px 0 8px}
+.top{font-weight:800;text-decoration:none;color:#1f2a2e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:20px}
+label{display:block;font-size:14px;font-weight:700;color:#5d6b70;margin:0 0 12px}
+input,select{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #d8cfc4;border-radius:10px;font:inherit;font-size:16px;background:#fff;box-sizing:border-box}
+.cb{display:flex;gap:8px;align-items:center;color:#1f2a2e}.cb input{width:auto;margin:0}
+.card{background:#fff;border:2px solid #245c63;border-radius:18px;padding:22px;text-align:center}
+.card img{width:220px;height:220px;image-rendering:pixelated}
+.card h2{margin:4px 0 6px;font-size:26px}.card .l{font-size:14px;color:#5d6b70;line-height:1.5}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;background:#c8553d;color:#fff;margin:6px 4px 0}
+.btn.g{background:#fff;color:#245c63;box-shadow:inset 0 0 0 2px #245c63}
+.note{font-size:14px;color:#5d6b70}
+.cta{display:block;background:#245c63;color:#fff;text-decoration:none;padding:18px 22px;border-radius:14px;font-weight:700;margin:30px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+@media print{body{background:#fff}main>*:not(.grid){display:none}.grid{display:block}.grid>div:first-child{display:none}.btn,.note{display:none}.card{border-width:3px;margin-top:40mm}}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="./">🏠 HolaHuésped</a>
+<h1>Generador de QR del WiFi, gratis</h1>
+<p>Tus huéspedes apuntan la cámara del móvil y se conectan sin teclear la contraseña. Imprime el cartel con instrucciones en 5 idiomas y déjalo junto al router o en la entrada.</p>
+<div class="grid">
+  <div>
+    <label>Nombre de la red (SSID)<input id="ssid" placeholder="MarAzul_5G" autocomplete="off"></label>
+    <label>Contraseña<input id="pass" placeholder="••••••••" autocomplete="off"></label>
+    <label>Seguridad<select id="sec"><option value="WPA">WPA / WPA2 / WPA3 (lo habitual)</option><option value="WEP">WEP (antigua)</option><option value="nopass">Sin contraseña</option></select></label>
+    <label class="cb"><input type="checkbox" id="hid"> Red oculta</label>
+    <label class="cb"><input type="checkbox" id="showp" checked> Mostrar la contraseña en el cartel</label>
+    <p class="note">🔒 Todo se genera en tu navegador: la contraseña no se envía a ningún servidor.</p>
+  </div>
+  <div>
+    <div class="card" id="card"><h2>📶 WiFi</h2><img id="qr" alt="Código QR del WiFi"><div id="info"></div>
+      <p class="l">Escanea con la cámara para conectarte<br>Scan with your camera to connect<br>Scannez avec l'appareil photo pour vous connecter<br>Mit der Kamera scannen, um sich zu verbinden<br>Inquadra con la fotocamera per connetterti</p></div>
+    <p style="text-align:center"><button class="btn" id="print" type="button">🖨️ Imprimir cartel</button><a class="btn g" id="dl" download="qr-wifi.png" href="#">⬇️ Descargar PNG</a></p>
+  </div>
+</div>
+<h2>Cómo funciona</h2>
+<p>El código QR guarda el nombre de la red y la contraseña en el formato estándar que leen las cámaras de iPhone y Android. Al escanearlo, el móvil propone conectarse. Si cambias la contraseña del router, genera e imprime un cartel nuevo.</p>
+<a class="cta" href="./#app">¿Quieres la guía completa del piso en 5 idiomas, con este QR incluido? Créala gratis →</a>
+<p class="note">HolaHuésped · herramienta gratuita, sin cookies ni datos personales · <a href="legal.html">Información legal y privacidad</a></p>
+</main>
+<script>
+/*QRLIB*/
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function we(s){return String(s).replace(/([\\;,":])/g,"\\$1")}
+var used=false;
+function draw(){var s=$("ssid").value,p=$("pass").value,sec=$("sec").value;
+  var txt="WIFI:T:"+sec+";S:"+we(s||"WiFi")+";"+(sec!=="nopass"&&p?"P:"+we(p)+";":"")+($("hid").checked?"H:true;":"")+";";
+  var q=qrcode(0,"M");q.addData(txt,"Byte");q.make();var url=q.createDataURL(8,2);$("qr").src=url;$("dl").href=url;
+  $("info").innerHTML='<div><b>'+esc(s||"—")+'</b></div>'+(sec!=="nopass"&&p&&$("showp").checked?'<div>🔑 <code>'+esc(p)+'</code></div>':'');
+  if(!used&&s){used=true;beacon()}}
+function beacon(){if(location.protocol!=="https:"||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;try{navigator.sendBeacon("https://holahuesped.netlify.app/api/e",new Blob([JSON.stringify({t:"seo_qr-wifi-usado"})],{type:"text/plain"}))}catch(e){}}
+["ssid","pass","sec","hid","showp"].forEach(function(i){$(i).addEventListener("input",draw);$(i).addEventListener("change",draw)});
+$("print").onclick=function(){window.print()};
+draw();
+if(location.protocol==="https:"&&!/bot|crawl|spider|headless/i.test(navigator.userAgent)){try{navigator.sendBeacon("https://holahuesped.netlify.app/api/e",new Blob([JSON.stringify({t:"seo_generador-qr-wifi"})],{type:"text/plain"}))}catch(e){}}
+})();
+</script>
+</body>
+</html>
