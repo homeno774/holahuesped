@@ -2,6 +2,14 @@
 import json,sys,datetime
 s=json.load(open(sys.argv[1]));c=s.get('canales',{});cap=s.get('captacion',{});m=cap.get('meta',{'visitantes':100,'guias':20,'interesadosPro':5})
 t=s.get('total',{});pd=s.get('porDia',{})
+# Los ref arbitrarios con 1 sola visita se agrupan para que nadie pueda escribir texto en el panel público
+CON=set("google bing duckduckgo yahoo ecosia facebook instagram reddit airbnb linkedin x whatsapp telegram github ia rankia forocoches directo otro guia test interno".split())
+g={}
+for k,v in c.items():
+    kk=k if (k in CON or v['visitas']>=2 or k.startswith(('fb','reddit','asoc','blog','dir'))) else 'otros-ref'
+    a_=g.setdefault(kk,{'visitas':0,'guias':0,'interesadosPro':0})
+    for f in a_:a_[f]+=v[f]
+c=g
 hoy=datetime.date.today();d7=[(hoy-datetime.timedelta(i)).isoformat() for i in range(7)]
 def win(days,pre):return sum(v for d in days for k,v in pd.get(d,{}).items() if k.startswith(pre+'_') and k[len(pre)+1:] not in('test','interno'))
 def bar(a,b):n=min(10,int(10*a/b)) if b else 0;return '▓'*n+'░'*(10-n)
