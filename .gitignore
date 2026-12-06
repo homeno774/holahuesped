@@ -1,0 +1,8 @@
+node_modules/
+procode.txt
+test/
+dist/
+lib/*.tgz
+lib/package/test/
+lib/package/experiment/
+pack/*.pdf
